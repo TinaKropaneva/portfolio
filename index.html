@@ -53,14 +53,69 @@
   </header>
 
   <nav class="tabs" role="tablist" aria-label="Projects">
+    <button role="tab" id="tab-qa" aria-controls="qa">QA work</button>
     <button role="tab" id="tab-selfish" aria-controls="selfish">SelFish</button>
     <button role="tab" id="tab-whist" aria-controls="whist">Whist</button>
     <button role="tab" id="tab-catgineer" aria-controls="catgineer">Planetary Catgineer</button>
     <button role="tab" id="tab-cpp" aria-controls="cpp">C++ Spreadsheet</button>
-    <!-- QA work: hidden until filled in; uncomment together with the QA section below.
-    <button role="tab" id="tab-qa" aria-controls="qa">QA work</button>
-    -->
   </nav>
+
+  <!-- ================= QA work ================= -->
+  <section class="panel" id="qa" role="tabpanel" aria-labelledby="tab-qa">
+    <h2>QA work</h2>
+    <p class="meta">Manual QA · Web, iOS, Android · 2019–present</p>
+    <p>Seven years of QA on consumer products: Bookmate, a subscription reading platform with 13M registered users,
+       and Written, a publishing platform for authors and readers. I've been the sole QA on both products;
+       before that, as QA Lead at Bookmate, I led a team of up to 3 QA engineers. Most of this work is under NDA, so below is how I work rather than
+       the artefacts themselves; public samples are on the way.</p>
+    <p class="note">Tools: Qase, TestRail, Postman, Swagger, Charles, Kibana (KQL), PostHog, Firebase, Jira, Linear.</p>
+
+    <h3>Building QA from scratch</h3>
+    <ul>
+      <li>Joined Written before launch as the only QA and stayed the only one through the open beta and growth
+          to 30k+ users.</li>
+      <li>Designed the structure of all test documentation in Qase: smoke and regression suites for web, iOS and
+          Android.</li>
+      <li>Later onboarded and led a QA engineer for four months, then onboarded an experienced QA hire.</li>
+    </ul>
+
+    <h3>Releases and team process</h3>
+    <ul>
+      <li>Run team dailies and drive releases on both products: help shape release scope, track status and follow
+          up with developers so tasks land on time or risks surface early.</li>
+      <li>As QA Lead at Bookmate: hired and onboarded QA engineers, ran dailies and backlog refinement for the whole
+          product team, and replaced frequent full regressions with checklists built around each release's changes.</li>
+      <li>After the team was downsized, kept Bookmate's release cadence alone: continuous web releases and monthly
+          iOS and Android releases.</li>
+    </ul>
+
+    <h3>Finding the root cause</h3>
+    <p>Hard-to-reproduce bugs I traced to their source and handed over with a clear explanation:</p>
+    <ul>
+      <li>EPUB uploads being blocked — false positives in the Cloudflare WAF.</li>
+      <li>Reading progress not syncing on iOS — numeric IDs sent where the API expected UUIDs.</li>
+      <li>A partner's feature missing — rebuilt the partner's API request history from nginx logs in Kibana and
+          found the cause without contacting the user.</li>
+      <li>An app crash from user reports — narrowed down to users with the Danish locale.</li>
+    </ul>
+
+    <h3>Money and integrations</h3>
+    <ul>
+      <li>End-to-end payment testing: Stripe and Coinflow checkout, crypto wallets (Phantom, Solflare, Backpack),
+          USDC payouts verified on-chain in Solana Explorer; subscriptions and new monetisation at Bookmate.</li>
+      <li>API testing in Postman and Swagger: OTP sign-in, JWT rotation, caching, and the move of all clients to
+          API v2; analytics events in PostHog.</li>
+    </ul>
+
+    <h3>Usability and UI</h3>
+    <ul>
+      <li>Work with product to refine features for usability before they ship, and check every UI change against
+          the design mockups.</li>
+      <li>Simulated user locales for localisation testing without a VPN.</li>
+    </ul>
+
+    <p>Testing in game development: see <a href="#selfish">code review, testing and builds in SelFish</a>.</p>
+  </section>
 
   <!-- ================= SelFish ================= -->
   <section class="panel" id="selfish" role="tabpanel" aria-labelledby="tab-selfish">
@@ -303,12 +358,6 @@
     </ul>
   </section>
 
-  <!-- QA work: hidden until filled in. To show it, uncomment the section and the tab button above.
-  <section class="panel" id="qa" role="tabpanel" aria-labelledby="tab-qa">
-    <h2>QA work</h2>
-    <p>[Short intro]</p>
-  </section>
-  -->
 
   <script>
   (() => {
@@ -337,8 +386,14 @@
       });
     });
 
-    const start = panels.findIndex(p => "#" + p.id === location.hash);
+    const fromHash = () => panels.findIndex(p => "#" + p.id === location.hash);
+    const start = fromHash();
     select(start >= 0 ? start : 0);
+    // In-page links like <a href="#selfish"> switch tabs too.
+    window.addEventListener("hashchange", () => {
+      const i = fromHash();
+      if (i >= 0) { select(i); window.scrollTo(0, 0); }
+    });
 
     // YouTube facade: load the player only on click.
     document.querySelectorAll(".yt").forEach(b => {
