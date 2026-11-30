@@ -7,34 +7,274 @@
   <title>Valentina Kropaneva — Portfolio</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
   <style>
+    :root { --accent: #e8692a; --line: #ddd; --muted: #666; }
     body { font-family: Inter, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; color: #1a1a1a; line-height: 1.5; }
-    h1, h2 { margin-bottom: 4px; }
-    .role, .meta { font-family: "IBM Plex Mono", monospace; color: #e8692a; }
-    .card { border-top: 1px solid #ddd; padding: 24px 0; }
-    .video { aspect-ratio: 16 / 9; width: 100%; border: 0; }
+    h1, h2, h3 { margin-bottom: 4px; }
+    h3 { font-size: 1.05rem; margin-top: 28px; }
+    a { color: inherit; text-underline-offset: 3px; }
+    .role, .meta { font-family: "IBM Plex Mono", monospace; color: var(--accent); }
+    .note { color: var(--muted); font-size: .9rem; }
+
+    /* Tabs */
+    .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-top: 32px; overflow-x: auto; }
+    .tabs button { font: 600 .95rem Inter, sans-serif; background: none; border: 0; border-bottom: 2px solid transparent;
+                   padding: 10px 14px; cursor: pointer; color: var(--muted); white-space: nowrap; }
+    .tabs button[aria-selected="true"] { color: #1a1a1a; border-bottom-color: var(--accent); }
+    .tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+    .panel { padding: 24px 0; }
+    .no-js .tabs { display: none; }          /* without JS: all panels stacked */
+    .no-js .panel { border-top: 1px solid var(--line); }
+
+    /* Media */
+    .video { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 6px; background: #111; display: block; }
+    .yt { position: relative; cursor: pointer; padding: 0; overflow: hidden; }
+    .yt img { width: 100%; height: 100%; object-fit: cover; opacity: .85; }
+    .yt::after { content: "▶"; position: absolute; inset: 0; display: grid; place-items: center;
+                 font-size: 48px; color: #fff; text-shadow: 0 2px 12px #000; }
+    figure { margin: 20px 0 28px; }
+    figcaption { margin-top: 8px; }
+    figcaption b { display: block; }
+    .team li { margin-bottom: 6px; }
   </style>
 </head>
-<body>
+<body class="no-js">
   <header>
     <h1>Valentina Kropaneva</h1>
     <p class="role">QA Engineer · Game QA</p>
     <p>
-      <a href="mailto:(tinakropaneva@gmail.com)">Email</a> ·
-      <a href="(https://www.linkedin.com/in/valentina-kropaneva/)">LinkedIn</a> ·
-      <a href="(https://steamcommunity.com/id/dalek-pikachu)">Steam</a> ·
+      <a href="mailto:tinakropaneva@gmail.com">Email</a> ·
+      <a href="https://www.linkedin.com/in/valentina-kropaneva/">LinkedIn</a> ·
+      <a href="https://steamcommunity.com/id/dalek-pikachu">Steam</a> ·
       <a href="cv-game-qa.pdf">CV (Game QA)</a> ·
       <a href="cv-qa.pdf">CV (QA)</a>
     </p>
   </header>
 
-  <section class="card">
+  <nav class="tabs" role="tablist" aria-label="Projects">
+    <button role="tab" id="tab-selfish" aria-controls="selfish">SelFish</button>
+    <button role="tab" id="tab-alchemy" aria-controls="alchemy">Alchemy</button>   <!-- TODO: project name -->
+    <button role="tab" id="tab-qa" aria-controls="qa">QA work</button>
+    <button role="tab" id="tab-cpp" aria-controls="cpp">C++ course</button>
+  </nav>
+
+  <!-- ================= SelFish ================= -->
+  <section class="panel" id="selfish" role="tabpanel" aria-labelledby="tab-selfish">
     <h2>SelFish</h2>
-    <p class="meta">No Dragons · Unreal Engine · (роль)</p>
-    <iframe class="video" src="https://www.youtube-nocookie.com/embed/(VIDEO_ID)" allowfullscreen></iframe>
+    <p class="meta">No Dragons · Unreal Engine 5 · UI developer &amp; narrative writer · 2025 - now</p>
+    <p>A slow-paced 2.5D narrative RPG about dialogue and exploration.
+       I built the in-world interaction UI — everything the player sees when an object becomes interactive.</p>
+
+    <figure>
+      <button class="video yt" data-yt="S-aeWyLBzKk" aria-label="Play overview video">
+        <img alt="" loading="lazy">
+      </button>
+      <figcaption>
+        <b>Interaction UI — overview</b>
+        A 2-minute walkthrough: how a world object goes from unnoticed to interactive, how the prompt adapts
+        to the input device and the screen, and what happens when an action isn't available yet.
+      </figcaption>
+    </figure>
+
+    <h3>What I did</h3>
     <ul>
-      <li>(what i did 1)</li>
-      <li>(what i did 2)</li>
+      <li><b>Interaction UI</b> (UMG + CommonUI): Pill / Cross prompts, blocked-action tooltips, and a single
+          screen-space layer that tracks every interactive object in the world.</li>
+      <li><b>Reusable element-state system</b>: two independent axes — availability (available / explored /
+          blocked / disabled) × interaction (hovered / focused / pressed / selected) — resolved in C++ against
+          rules a designer edits in a Data Asset. Built for the interaction cross now and dialogue choices later.</li>
+      <li><b>The UI foundation underneath it</b>: input glyphs, cursor, scaling, safe zone, colour palette and
+          typography — see below.</li>
+      <li><b>Code review and testing</b> of teammates' work, and the CI pipeline from build to Steam.</li>
+    </ul>
+
+    <h3>Up close</h3>
+
+    <figure>
+      <button class="video yt" data-yt="NQUAeFr3lZI" aria-label="Play video: selfish-states">
+        <img alt="" loading="lazy">
+      </button>
+      <figcaption>
+        <b>Four interaction states</b>
+        Every interactive object climbs the same ladder — Hidden → Detect → Actionable → Focused — driven by
+        detection and interaction radii. The prompt picks its form by rule: one action shows a compact pill,
+        several show a four-slot cross.
+      </figcaption>
+    </figure>
+
+    <figure>
+      <button class="video yt" data-yt="AUerV1RQt2E" aria-label="Play video: selfish-input">
+        <img alt="" loading="lazy">
+      </button>
+      <figcaption>
+        <b>Any input device, switched on the fly</b>
+        Keyboard, mouse and gamepad are all first-class: glyphs follow the active device and controller brand
+        (Xbox, PlayStation, Steam Deck), the cursor hides when you stop using the mouse, and a click on a slot
+        goes through the same path as a button press. Controller brand can also be chosen manually (see the main 
+        video above).
+      </figcaption>
+    </figure>
+
+    <figure>
+      <button class="video yt" data-yt="EszIfDJxLCM" aria-label="Play video: selfish-blocked">
+        <img alt="" loading="lazy">
+      </button>
+      <figcaption>
+        <b>Blocked actions explain themselves</b>
+        Some actions are visible before they're available. Hovering or pressing a blocked slot shows a hint
+        instead of failing silently. The tooltip lives on the UI layer, not inside the prompt, so the prompt
+        never jumps when the hint text wraps.
+      </figcaption>
+    </figure>
+
+    <figure>
+      <button class="video yt" data-yt="wsVnrQlgpYM" aria-label="Play video: selfish-multi">
+        <img alt="" loading="lazy">
+      </button>
+      <figcaption>
+        <b>Many objects, one layer</b>
+        Several prompts can be on screen at once. One layer projects them from world anchors, orders them by
+        state and focus, and keeps them inside a safe inset so nothing slides off the screen edge.
+      </figcaption>
+    </figure>
+
+    <figure>
+      <button class="video yt" data-yt="T_oRXwIS_8Y" aria-label="Play video: selfish-scale">
+        <img alt="" loading="lazy">
+      </button>
+      <figcaption>
+        <b>Readable on every screen</b>
+        Three scale presets (0.85 / 1.0 / 1.75).
+      </figcaption>
+    </figure>
+
+    <h3>UI foundation</h3>
+    <p>Systems I built before the interaction UI. Each is a small C++ core with settings a designer can change
+       in Project Settings or a Data Asset, without touching code.</p>
+    <ul>
+      <li><b>Input glyphs</b> — the right button icon for the active device, controller brand and element state.
+          Brand comes from Steam Input (the only reliable way to tell PlayStation from Xbox on Windows) with a
+          safe fallback when Steam isn't running; an editor utility fills the glyph data from texture names.</li>
+      <li><b>Cursor</b> — hardware cursors at three sizes picked by resolution; the cursor hides while walking
+          on the keyboard and comes back on any mouse input, using a Slate input pre-processor because
+          Enhanced Input doesn't report mouse movement while the cursor is visible.</li>
+      <li><b>UI scaling</b> — verified the engine DPI curve across target resolutions and added three
+          accessibility size groups (0.85 / 1.0 / 1.75) through one reusable wrapper widget.</li>
+      <li><b>Gamepad input routing</b> — a custom CommonUI action router and analog cursor that keep the
+          virtual cursor to menus only, so it no longer steals stick input from character movement.</li>
+      <li><b>Safe zone</b> — a base screen widget with an equal 5%-of-height inset, matching the Figma spec.</li>
+      <li><b>Frosted-glass material</b> — the glass backplates from the mockups, built for UMG, where
+          scene-glass tricks like refraction and metallic aren't available. Background blur does the blurring;
+          a custom UI material adds tint, a tileable grain texture and an edge highlight on top. Colour is passed
+          as a material parameter rather than a widget tint, because Slate would multiply the highlight and grain
+          away. Fading works through a split RetainerBox / blur layout, since the two can't be nested, and a
+          UE 5.7 regression that hid rounded blur in packaged builds got a workaround.</li>
+      <li><b>Colour palette</b> — named UI colours in one settings page, propagated into text, button and
+          border style assets.</li>
+      <li><b>Typography</b> — composite font with five weights and seven reusable text styles.</li>
+      <li><b>Developer panel</b> — in-game switches for resolution, window mode, UI scale and controller brand,
+          so the team can test layouts without changing hardware.</li>
+    </ul>
+
+    <h3>Code review, testing and builds</h3>
+    <ul>
+      <li>Reviewed teammates' merge requests with time-boxed test plans: scene streaming and camera refactor
+          (found a fallback that could never fire and a non-deterministic map lookup), dialogue camera,
+          spline-based stair movement (flagged a likely collision regression), and the UI icon import
+          (verified compression on real assets, checked file-name case for Linux / Steam Deck).</li>
+      <li>Root-caused bugs across system boundaries and handed them to their owner with a written note —
+          e.g. an NPC data read in the construction script, and a focus bug in the interaction manager.</li>
+      <li>Set up and maintain the GitLab CI pipeline that builds a Shipping package and uploads it to Steam;
+          diagnosed its first failing Shipping build (engine build environment vs. a Launcher-installed engine)
+          and later Steam Guard authentication on the runner.</li>
+      <li>Test in Standalone and packaged builds, not only in the editor — cursor, resolution, Steam and
+          input-device behaviour differ there.</li>
+    </ul>
+
+    <h3>Team</h3>
+    <p>SelFish is a team effort. The UI shown here implements designs by Elizaveta.</p>
+    <ul class="team">
+      <li><a href="https://www.linkedin.com/in/storminka/">Elizaveta Shchepina</a> — drives the project: art, game design, narrative and UI/UX design.</li>
+      <li><a href="https://www.linkedin.com/in/oleg-shchepin-33076a233/">Oleg Shchepin</a> — developer: interaction manager, camera, spline movement
+          and scene streaming; reviewed my merge requests.</li>
+      <li>[Alexey Zhuravlev] — textures and icons.</li>
+    </ul>
+    <p class="note">Character art in the videos is placeholder and hidden behind flat silhouettes until final art is ready.</p>
+  </section>
+
+  <!-- ================= Alchemy ================= -->
+  <section class="panel" id="alchemy" role="tabpanel" aria-labelledby="tab-alchemy">
+    <h2>[Alchemy project name]</h2>
+    <p class="meta">[Engine] · [Role] · [Years]</p>
+    <p>[One or two sentences: what the game is and what you built.]</p>
+    <ul>
+      <li>[What I did 1]</li>
+      <li>[What I did 2]</li>
     </ul>
   </section>
+
+  <!-- ================= QA work ================= -->
+  <section class="panel" id="qa" role="tabpanel" aria-labelledby="tab-qa">
+    <h2>QA work</h2>
+    <p>[Short intro: domains, types of testing, tools.]</p>
+    <h3>[Project / company]</h3>
+    <ul>
+      <li>[What I did 1]</li>
+      <li>[What I did 2]</li>
+    </ul>
+  </section>
+
+  <!-- ================= C++ course ================= -->
+  <section class="panel" id="cpp" role="tabpanel" aria-labelledby="tab-cpp">
+    <h2>[C++ course final project]</h2>
+    <p class="meta">C++ · [Course name] · [Year]</p>
+    <p>[What it is, what was interesting technically.] <a href="REPO_URL">Source on GitHub</a></p>
+  </section>
+
+  <script>
+  (() => {
+    document.body.classList.remove("no-js");
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    const panels = tabs.map(t => document.getElementById(t.getAttribute("aria-controls")));
+
+
+    function select(i, focus) {
+      tabs.forEach((t, j) => {
+        const on = i === j;
+        t.setAttribute("aria-selected", on);
+        t.tabIndex = on ? 0 : -1;
+        panels[j].hidden = !on;
+        // Stop YouTube players left running in a tab that's being hidden.
+        if (!on) panels[j].querySelectorAll("iframe").forEach(f => { f.src = f.src.replace("autoplay=1", "autoplay=0"); });
+      });
+      if (focus) tabs[i].focus();
+      history.replaceState(null, "", "#" + panels[i].id);
+    }
+
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => select(i));
+      t.addEventListener("keydown", e => {
+        const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (d) { e.preventDefault(); select((i + d + tabs.length) % tabs.length, true); }
+      });
+    });
+
+    const start = panels.findIndex(p => "#" + p.id === location.hash);
+    select(start >= 0 ? start : 0);
+
+    // YouTube facade: load the player only on click.
+    document.querySelectorAll(".yt").forEach(b => {
+      b.querySelector("img").src = `https://i.ytimg.com/vi/${b.dataset.yt}/hqdefault.jpg`;
+      b.addEventListener("click", () => {
+      const f = document.createElement("iframe");
+      f.className = "video";
+      f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;
+      f.allow = "autoplay; fullscreen; picture-in-picture";
+      f.allowFullscreen = true;
+      f.title = b.getAttribute("aria-label");
+      b.replaceWith(f);
+      });
+    });
+  })();
+  </script>
 </body>
 </html>
