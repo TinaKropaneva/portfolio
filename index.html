@@ -14,6 +14,7 @@
     a { color: inherit; text-underline-offset: 3px; }
     .role, .meta { font-family: "IBM Plex Mono", monospace; color: var(--accent); }
     .note { color: var(--muted); font-size: .9rem; }
+    code { font-family: "IBM Plex Mono", monospace; font-size: .9em; }
 
     /* Tabs */
     .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-top: 32px; overflow-x: auto; }
@@ -28,7 +29,7 @@
     /* Media */
     .video { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 6px; background: #111; display: block; }
     .yt { position: relative; cursor: pointer; padding: 0; overflow: hidden; }
-    .yt img { width: 100%; height: 100%; object-fit: cover; opacity: .85; }
+    .yt img { width: 100%; height: 100%; object-fit: cover; opacity: .9; }
     .yt::after { content: "▶"; position: absolute; inset: 0; display: grid; place-items: center;
                  font-size: 48px; color: #fff; text-shadow: 0 2px 12px #000; }
     figure { margin: 20px 0 28px; }
@@ -52,16 +53,19 @@
 
   <nav class="tabs" role="tablist" aria-label="Projects">
     <button role="tab" id="tab-selfish" aria-controls="selfish">SelFish</button>
-    <button role="tab" id="tab-alchemy" aria-controls="alchemy">Alchemy</button>   <!-- TODO: project name -->
+    <button role="tab" id="tab-whist" aria-controls="whist">Whist</button>
+    <button role="tab" id="tab-catgineer" aria-controls="catgineer">Planetary Catgineer</button>
+    <button role="tab" id="tab-cpp" aria-controls="cpp">C++ project</button>
+    <!-- QA work: hidden until filled in; uncomment together with the QA section below.
     <button role="tab" id="tab-qa" aria-controls="qa">QA work</button>
-    <button role="tab" id="tab-cpp" aria-controls="cpp">C++ course</button>
+    -->
   </nav>
 
   <!-- ================= SelFish ================= -->
   <section class="panel" id="selfish" role="tabpanel" aria-labelledby="tab-selfish">
     <h2>SelFish</h2>
-    <p class="meta">No Dragons · Unreal Engine 5 · Developer &amp; narrative writer · 2025 - now</p>
-    <p>A slow-paced 2.5D narrative RPG about dialogue and exploration.
+    <p class="meta">No Dragons · Unreal Engine 5 · Developer &amp; narrative writer · 2025–present</p>
+    <p>A slow-paced 2.5D systemic narrative RPG about dialogue and exploration.
        I built the in-world interaction UI — everything the player sees when an object becomes interactive.</p>
 
     <figure>
@@ -109,7 +113,7 @@
         <b>Any input device, switched on the fly</b>
         Keyboard, mouse and gamepad are all first-class: glyphs follow the active device and controller brand
         (Xbox, PlayStation, Steam Deck), the cursor hides when you stop using the mouse, and a click on a slot
-        goes through the same path as a button press. Controller brand can also be chosen manually (see the main 
+        goes through the same path as a button press. Controller brand can also be chosen manually (see the main
         video above).
       </figcaption>
     </figure>
@@ -201,41 +205,111 @@
     <p class="note">Character art in the videos is placeholder and hidden behind flat silhouettes until final art is ready.</p>
   </section>
 
-  <!-- ================= Alchemy ================= -->
-  <section class="panel" id="alchemy" role="tabpanel" aria-labelledby="tab-alchemy">
-    <h2>[Alchemy project name]</h2>
-    <p class="meta">[Engine] · [Role] · [Years]</p>
-    <p>[One or two sentences: what the game is and what you built.]</p>
+  <!-- ================= Whist ================= -->
+  <section class="panel" id="whist" role="tabpanel" aria-labelledby="tab-whist">
+    <h2>Whist — alchemy mini-game</h2>
+    <p class="meta">SDR Games · Unity · Junior Unity Developer, part-time · 2025–2026</p>
+    <p><a href="https://store.steampowered.com/app/3598980/Whist/">Whist</a> is a turn-based RPG about a medieval
+       healer who brews potions and fights diseases in card-duel battles. I built its potion-brewing mini-game,
+       taking it from a base concept to a complete, playable flow, and designed its core mechanic: mixing colours
+       on the Itten colour wheel.</p>
+
+    <figure>
+      <button class="video yt" data-yt="vJUbxY8AOjs" aria-label="Play video: Whist alchemy, full brewing flow">
+        <img alt="" loading="lazy">
+      </button>
+      <figcaption>
+        <b>Full brewing flow</b>
+        A successful run in under a minute: choose a medium health potion, keep the water at 60–70 °C for
+        10 seconds with the bellows, add three ingredients — whole or ground in the mortar — and compare the
+        brew with the target colour.
+      </figcaption>
+    </figure>
+    <p class="note"><b>Placeholder art.</b> All visuals in the video are temporary: free assets and AI-generated
+       images used as stand-ins until hand-drawn art, sound and animation replace them.</p>
+
+    <h3>How the colour mixing works</h3>
+    <p>Each ingredient has a hue on the 12-sector Itten wheel — one when it goes into the cauldron whole, another
+       when it's ground in the mortar first. Every hue becomes a unit vector on the wheel, and the vectors are
+       summed: the angle of the sum is the resulting hue, and its length divided by the number of ingredients is
+       the saturation. Neighbouring colours reinforce each other and opposite ones cancel out into grey —
+       something a plain average of hue indices can't express.</p>
+    <p>For the medium health potion (target: red at 0.8 saturation) there are eight ways to prepare the three
+       ingredients. Four of them give red, and only one reaches 0.8 — so the player has to think about the mortar,
+       not only about which ingredients to use.</p>
+
+    <h3>What I did</h3>
     <ul>
-      <li>[What I did 1]</li>
-      <li>[What I did 2]</li>
+      <li><b>Colour-mixing mechanic</b>: my own design on top of the game designer's base concept. Documented the
+          maths, the recipe and a table of every ingredient combination for the team.</li>
+      <li><b>The complete brewing flow</b> from the design document: potion type and size selection; a heating stage
+          with thermometer, timer and bellows; an ingredient stage with the mortar and the colour wheel; a result
+          screen with a match percentage; and confirmation dialogs, including a way back to the table if the
+          player decides not to continue.</li>
+      <li><b>Main menu UI</b> of the game.</li>
+      <li><b>Builds and feedback</b>: shared versioned builds with release notes and collected feedback in writing,
+          so every change request could be tracked.</li>
+      <li><b>Race-condition fix</b>: the potion screen appeared before its initialisation coroutine, which can take
+          several frames, had finished. On slower machines this threw the player back to the first screen and made
+          later calls run two or three times. Now the first screen opens only after initialisation completes; the
+          same fix removed duplicated number pop-ups on the ingredient stage.</li>
+    </ul>
+
+    <h3>Team</h3>
+    <p>Whist is an SDR Games project led by <a href="https://www.linkedin.com/in/stanisnz/">Stanislav Sobko</a>.
+       The mini-game started from a base concept by the game designer.</p>
+  </section>
+
+  <!-- ================= Planetary Catgineer ================= -->
+  <section class="panel" id="catgineer" role="tabpanel" aria-labelledby="tab-catgineer">
+    <h2>Planetary Catgineer</h2>
+    <p class="meta">Game jam · Writer · 2020</p>
+    <p>A drag-and-drop planet-building game made for Beginners Circle Jam #3 by the same team I now work with on
+       SelFish. <a href="https://storminka.itch.io/planetary-catgineer">Play it on itch.io</a></p>
+    <h3>What I did</h3>
+    <ul>
+      <li>Wrote all in-game texts. Players on itch.io singled out the writing and the humour in their comments.</li>
     </ul>
   </section>
 
-  <!-- ================= QA work ================= -->
+  <!-- ================= C++ project ================= -->
+  <section class="panel" id="cpp" role="tabpanel" aria-labelledby="tab-cpp">
+    <h2>Spreadsheet engine</h2>
+    <p class="meta">C++17 · CMake · ANTLR 4 · Yandex Practicum, C++ Developer · 2025</p>
+    <p>The core of a spreadsheet, without a UI: cells hold text or formulas, formulas reference other cells, and
+       values are computed on demand and cached. Final project of the 570-hour C++ Developer course at Yandex
+       Practicum, written from scratch in several iterations following the course specification.
+       <a href="https://github.com/TinaKropaneva/cpp-spreadsheet">Source on GitHub</a></p>
+
+    <h3>What I did</h3>
+    <ul>
+      <li><b>Formulas</b>: parsing with an ANTLR 4 grammar into an expression tree, evaluation against the sheet,
+          and printing back with only the parentheses that are needed — <code>=(1*2)+3</code> becomes
+          <code>=1*2+3</code>, <code>=(1+2)*3</code> stays.</li>
+      <li><b>Dependency graph in both directions</b>: forward links to reject circular references before a formula
+          is accepted (DFS), reverse links to clear the cached value of every cell that depends on a changed one,
+          directly or through other cells (BFS).</li>
+      <li><b>Safe updates</b>: if a new formula doesn't parse or creates a cycle, the cell and its dependencies are
+          restored, so the sheet stays exactly as it was.</li>
+      <li><b>Errors as values</b>: <code>#REF!</code>, <code>#VALUE!</code> and <code>#ARITHM!</code> propagate through
+          dependent formulas instead of crashing the calculation.</li>
+      <li><b>Covered by unit tests</b>: positions, text and escaping, arithmetic, references, formatting,
+          every error type, printing and circular references.</li>
+    </ul>
+  </section>
+
+  <!-- QA work: hidden until filled in. To show it, uncomment the section and the tab button above.
   <section class="panel" id="qa" role="tabpanel" aria-labelledby="tab-qa">
     <h2>QA work</h2>
-    <p>[Short intro: domains, types of testing, tools.]</p>
-    <h3>[Project / company]</h3>
-    <ul>
-      <li>[What I did 1]</li>
-      <li>[What I did 2]</li>
-    </ul>
+    <p>[Short intro]</p>
   </section>
-
-  <!-- ================= C++ course ================= -->
-  <section class="panel" id="cpp" role="tabpanel" aria-labelledby="tab-cpp">
-    <h2>[C++ course final project]</h2>
-    <p class="meta">C++ · [Course name] · [Year]</p>
-    <p>[What it is, what was interesting technically.] <a href="REPO_URL">Source on GitHub</a></p>
-  </section>
+  -->
 
   <script>
   (() => {
     document.body.classList.remove("no-js");
     const tabs = [...document.querySelectorAll('[role="tab"]')];
     const panels = tabs.map(t => document.getElementById(t.getAttribute("aria-controls")));
-
 
     function select(i, focus) {
       tabs.forEach((t, j) => {
@@ -263,15 +337,23 @@
 
     // YouTube facade: load the player only on click.
     document.querySelectorAll(".yt").forEach(b => {
-      b.querySelector("img").src = `https://i.ytimg.com/vi/${b.dataset.yt}/hqdefault.jpg`;
+      // Thumbnail: try 1280×720 first, fall back if the video has no HD preview
+      // (YouTube then answers with a 120×90 grey placeholder or an error).
+      const img = b.querySelector("img");
+      const sizes = ["maxresdefault", "sddefault", "hqdefault"];
+      let n = 0;
+      const next = () => { if (n < sizes.length) img.src = `https://i.ytimg.com/vi/${b.dataset.yt}/${sizes[n++]}.jpg`; };
+      img.addEventListener("load", () => { if (img.naturalWidth <= 120) next(); });
+      img.addEventListener("error", next);
+      next();
       b.addEventListener("click", () => {
-      const f = document.createElement("iframe");
-      f.className = "video";
-      f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;
-      f.allow = "autoplay; fullscreen; picture-in-picture";
-      f.allowFullscreen = true;
-      f.title = b.getAttribute("aria-label");
-      b.replaceWith(f);
+        const f = document.createElement("iframe");
+        f.className = "video";
+        f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;
+        f.allow = "autoplay; fullscreen; picture-in-picture";
+        f.allowFullscreen = true;
+        f.title = b.getAttribute("aria-label");
+        b.replaceWith(f);
       });
     });
   })();
