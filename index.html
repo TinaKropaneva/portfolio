@@ -33,6 +33,7 @@
     .yt::after { content: "▶"; position: absolute; inset: 0; display: grid; place-items: center;
                  font-size: 48px; color: #fff; text-shadow: 0 2px 12px #000; }
     figure { margin: 20px 0 28px; }
+    .shot { width: 100%; height: auto; border-radius: 6px; display: block; }
     figcaption { margin-top: 8px; }
     figcaption b { display: block; }
     .team li { margin-bottom: 6px; }
@@ -55,7 +56,7 @@
     <button role="tab" id="tab-selfish" aria-controls="selfish">SelFish</button>
     <button role="tab" id="tab-whist" aria-controls="whist">Whist</button>
     <button role="tab" id="tab-catgineer" aria-controls="catgineer">Planetary Catgineer</button>
-    <button role="tab" id="tab-cpp" aria-controls="cpp">C++ project</button>
+    <button role="tab" id="tab-cpp" aria-controls="cpp">C++ Spreadsheet</button>
     <!-- QA work: hidden until filled in; uncomment together with the QA section below.
     <button role="tab" id="tab-qa" aria-controls="qa">QA work</button>
     -->
@@ -266,13 +267,17 @@
     <p class="meta">Game jam · Writer · 2020</p>
     <p>A drag-and-drop planet-building game made for Beginners Circle Jam #3 by the same team I now work with on
        SelFish. <a href="https://storminka.itch.io/planetary-catgineer">Play it on itch.io</a></p>
+    <figure>
+      <img class="shot" src="catgineer.jpg"
+           alt="Planetary Catgineer screenshot" loading="lazy">
+    </figure>
     <h3>What I did</h3>
     <ul>
       <li>Wrote all in-game texts. Players on itch.io singled out the writing and the humour in their comments.</li>
     </ul>
   </section>
 
-  <!-- ================= C++ project ================= -->
+  <!-- ================= C++ Spreadsheet ================= -->
   <section class="panel" id="cpp" role="tabpanel" aria-labelledby="tab-cpp">
     <h2>Spreadsheet engine</h2>
     <p class="meta">C++17 · CMake · ANTLR 4 · Yandex Practicum, C++ Developer · 2025</p>
