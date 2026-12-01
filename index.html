@@ -59,19 +59,19 @@
   </header>
 
   <nav class="tabs" role="tablist" aria-label="Projects">
-    <button role="tab" id="tab-qa" aria-controls="qa">QA work</button>
-    <button role="tab" id="tab-selfish" aria-controls="selfish">SelFish</button>
-    <button role="tab" id="tab-whist" aria-controls="whist">Whist</button>
-    <button role="tab" id="tab-catgineer" aria-controls="catgineer">Planetary Catgineer</button>
-    <button role="tab" id="tab-cpp" aria-controls="cpp">C++ Spreadsheet</button>
+    <button role="tab" id="tab-qa" aria-controls="panel-qa">QA work</button>
+    <button role="tab" id="tab-selfish" aria-controls="panel-selfish">SelFish</button>
+    <button role="tab" id="tab-whist" aria-controls="panel-whist">Whist</button>
+    <button role="tab" id="tab-catgineer" aria-controls="panel-catgineer">Planetary Catgineer</button>
+    <button role="tab" id="tab-cpp" aria-controls="panel-cpp">C++ Spreadsheet</button>
   </nav>
 
   <!-- ================= QA work ================= -->
-  <section class="panel" id="qa" role="tabpanel" aria-labelledby="tab-qa">
+  <section class="panel" id="panel-qa" role="tabpanel" aria-labelledby="tab-qa">
     <h2>QA work</h2>
     <p class="meta">Manual QA · Web, iOS, Android · 2019–present</p>
-    <p>Seven years of QA on consumer products: Bookmate, a subscription reading platform with 13M registered users,
-       and Written, a publishing platform for authors and readers. I've been the sole QA on both products;
+    <p>Seven years of QA on consumer products: <a href="https://bookmate.com/" target="_blank" rel="noopener">Bookmate</a>, a subscription reading platform with 13M registered users,
+       and <a href="https://written.app/" target="_blank" rel="noopener">Written</a>, a publishing platform for authors and readers. I've been the sole QA on both products;
        before that, as QA Lead at Bookmate, I led a team of up to 3 QA engineers. Most of this work is under NDA, so below is how I work rather than
        the artefacts themselves; public samples are on the way.</p>
     <p class="note">Tools: Qase, TestRail, Postman, Swagger, Charles, Kibana (KQL), PostHog, Firebase, Jira, Linear.</p>
@@ -123,7 +123,7 @@
   </section>
 
   <!-- ================= SelFish ================= -->
-  <section class="panel" id="selfish" role="tabpanel" aria-labelledby="tab-selfish">
+  <section class="panel" id="panel-selfish" role="tabpanel" aria-labelledby="tab-selfish">
     <h2>SelFish</h2>
     <p class="meta">No Dragons · Unreal Engine 5 · Developer &amp; narrative writer · 2025–present</p>
     <p>A slow-paced 2.5D systemic narrative RPG about dialogue and exploration.
@@ -267,7 +267,7 @@
   </section>
 
   <!-- ================= Whist ================= -->
-  <section class="panel" id="whist" role="tabpanel" aria-labelledby="tab-whist">
+  <section class="panel" id="panel-whist" role="tabpanel" aria-labelledby="tab-whist">
     <h2>Whist — alchemy mini-game</h2>
     <p class="meta">SDR Games · Unity · Junior Unity Developer, part-time · 2025–2026</p>
     <p><a href="https://store.steampowered.com/app/3598980/Whist/" target="_blank" rel="noopener">Whist</a> is a turn-based RPG about a medieval
@@ -322,7 +322,7 @@
   </section>
 
   <!-- ================= Planetary Catgineer ================= -->
-  <section class="panel" id="catgineer" role="tabpanel" aria-labelledby="tab-catgineer">
+  <section class="panel" id="panel-catgineer" role="tabpanel" aria-labelledby="tab-catgineer">
     <h2>Planetary Catgineer</h2>
     <p class="meta">Game jam · Writer &amp; QA · 2020</p>
     <p>A drag-and-drop planet-building game made for Beginners Circle Jam #3 by the same team I now work with on
@@ -339,7 +339,7 @@
   </section>
 
   <!-- ================= C++ Spreadsheet ================= -->
-  <section class="panel" id="cpp" role="tabpanel" aria-labelledby="tab-cpp">
+  <section class="panel" id="panel-cpp" role="tabpanel" aria-labelledby="tab-cpp">
     <h2>Spreadsheet engine</h2>
     <p class="meta">C++17 · CMake · ANTLR 4 · Yandex Practicum, C++ Developer · 2025</p>
     <p>The core of a spreadsheet, without a UI: cells hold text or formulas, formulas reference other cells, and
@@ -370,6 +370,9 @@
     document.body.classList.remove("no-js");
     const tabs = [...document.querySelectorAll('[role="tab"]')];
     const panels = tabs.map(t => document.getElementById(t.getAttribute("aria-controls")));
+    // The link hash is "#selfish", the panel id is "panel-selfish". They differ on purpose:
+    // if they matched, the browser would jump to the panel on load and hide the header and tabs.
+    const key = p => p.id.replace(/^panel-/, "");
 
     function select(i, focus) {
       tabs.forEach((t, j) => {
@@ -381,7 +384,7 @@
         if (!on) panels[j].querySelectorAll("iframe").forEach(f => { f.src = f.src.replace("autoplay=1", "autoplay=0"); });
       });
       if (focus) tabs[i].focus();
-      history.replaceState(null, "", "#" + panels[i].id);
+      history.replaceState(null, "", "#" + key(panels[i]));
     }
 
     tabs.forEach((t, i) => {
@@ -392,7 +395,7 @@
       });
     });
 
-    const fromHash = () => panels.findIndex(p => "#" + p.id === location.hash);
+    const fromHash = () => panels.findIndex(p => "#" + key(p) === location.hash);
     const start = fromHash();
     select(start >= 0 ? start : 0);
     // In-page links like <a href="#selfish"> switch tabs too.
