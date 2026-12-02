@@ -13,7 +13,8 @@
   <!-- TODO: og:image (about 1200×627, absolute https URL) -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
   <style>
-    :root { --accent: #e8692a; --line: #ddd; --muted: #666; }
+    :root { --accent: #0b6e4f; --line: #ddd; --muted: #666; }
+    html { background: #fff; }
     body { font-family: Inter, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; color: #1a1a1a; line-height: 1.5; }
     h1, h2, h3 { margin-bottom: 4px; }
     h3 { font-size: 1.05rem; margin-top: 28px; }
@@ -413,7 +414,8 @@
       let n = 0;
       const next = () => { if (n < sizes.length) img.src = `https://i.ytimg.com/vi/${b.dataset.yt}/${sizes[n++]}.jpg`; };
       img.addEventListener("load", () => { if (img.naturalWidth <= 120) next(); });
-      img.addEventListener("error", next);
+      // If no preview loads at all, hide the broken-image icon and keep the dark box with ▶.
+      img.addEventListener("error", () => { if (n < sizes.length) next(); else img.style.visibility = "hidden"; });
       next();
       b.addEventListener("click", () => {
         const f = document.createElement("iframe");
