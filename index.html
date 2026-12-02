@@ -11,23 +11,38 @@
   <meta property="og:description" content="QA on web, iOS and Android; game UI and gameplay in Unreal Engine 5 (C++) and Unity (C#).">
   <meta property="og:url" content="https://tinakropaneva.github.io/portfolio/">
   <!-- TODO: og:image (about 1200×627, absolute https URL) -->
+  <script>
+    try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
   <style>
-    :root { --accent: #0b6e4f; --line: #ddd; --muted: #666; }
-    html { background: #fff; }
-    body { font-family: Inter, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; color: #1a1a1a; line-height: 1.5; }
+    /* Theme: follows the system by default; the button saves an explicit choice. */
+    :root { --bg: #fff; --text: #1a1a1a; --muted: #666; --line: #ddd; --accent: #0b6e4f; color-scheme: light; }
+    :root[data-theme="dark"] { --bg: #131615; --text: #e6e8e7; --muted: #9ba3a0; --line: #2b302e; --accent: #3dbb8c; color-scheme: dark; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) { --bg: #131615; --text: #e6e8e7; --muted: #9ba3a0; --line: #2b302e; --accent: #3dbb8c; color-scheme: dark; }
+    }
+    html { background: var(--bg); }
+    body { font-family: Inter, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; color: var(--text); line-height: 1.5; }
     h1, h2, h3 { margin-bottom: 4px; }
     h3 { font-size: 1.05rem; margin-top: 28px; }
     a { color: inherit; text-underline-offset: 3px; }
     .role, .meta { font-family: "IBM Plex Mono", monospace; color: var(--accent); }
     .note { color: var(--muted); font-size: .9rem; }
+    header { position: relative; }
+    .theme-toggle { position: absolute; top: 0; right: 0; font: 1rem Inter, sans-serif; line-height: 1;
+                    background: none; color: var(--text); border: 1px solid var(--line); border-radius: 6px;
+                    padding: 8px 10px; cursor: pointer; }
+    .theme-toggle:hover { border-color: var(--muted); }
+    .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .no-js .theme-toggle { display: none; }   /* without JS the system theme still applies */
     code { font-family: "IBM Plex Mono", monospace; font-size: .9em; }
 
     /* Tabs */
     .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-top: 32px; overflow-x: auto; }
     .tabs button { font: 600 .95rem Inter, sans-serif; background: none; border: 0; border-bottom: 2px solid transparent;
                    padding: 10px 14px; cursor: pointer; color: var(--muted); white-space: nowrap; }
-    .tabs button[aria-selected="true"] { color: #1a1a1a; border-bottom-color: var(--accent); }
+    .tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); }
     .tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
     .panel { padding: 24px 0; }
     .no-js .tabs { display: none; }          /* without JS: all panels stacked */
@@ -48,6 +63,7 @@
 </head>
 <body class="no-js">
   <header>
+    <button class="theme-toggle" type="button"></button>
     <h1>Valentina Kropaneva</h1>
     <p class="role">QA Engineer · Game QA</p>
     <p>
@@ -404,6 +420,25 @@
       const i = fromHash();
       if (i >= 0) { select(i); window.scrollTo(0, 0); }
     });
+
+    // Light / dark theme toggle.
+    const toggle = document.querySelector(".theme-toggle");
+    const systemDark = matchMedia("(prefers-color-scheme: dark)");
+    const current = () => document.documentElement.dataset.theme || (systemDark.matches ? "dark" : "light");
+    const label = () => {
+      const dark = current() === "dark";
+      toggle.textContent = dark ? "☀" : "☾";
+      toggle.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+      toggle.title = toggle.getAttribute("aria-label");
+    };
+    toggle.addEventListener("click", () => {
+      const next = current() === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem("theme", next); } catch (e) {}
+      label();
+    });
+    systemDark.addEventListener("change", label);   // system switched and no saved choice
+    label();
 
     // YouTube facade: load the player only on click.
     document.querySelectorAll(".yt").forEach(b => {
